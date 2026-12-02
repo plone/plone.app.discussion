@@ -1,7 +1,6 @@
 from ..interfaces import _
 from ..interfaces import IDiscussionSettings
 from ..upgrades import update_registry
-from plone.app.registry.browser import controlpanel
 from plone.base.interfaces.controlpanel import IConfigurationChangedEvent
 from plone.base.interfaces.controlpanel import IMailSchema
 from plone.registry.interfaces import IRecordModifiedEvent
@@ -16,8 +15,16 @@ from zope.component import getUtility
 from zope.component import queryUtility
 from zope.component.hooks import getSite
 
+try:
+    from plone.app.layout.controlpanels.registry import ControlPanelFormWrapper
+    from plone.app.layout.controlpanels.registry import RegistryEditForm
+except ModuleNotFoundError:
+    # Plone 6.2
+    from plone.app.registry.browser.controlpanel import ControlPanelFormWrapper
+    from plone.app.registry.browser.controlpanel import RegistryEditForm
 
-class DiscussionSettingsEditForm(controlpanel.RegistryEditForm):
+
+class DiscussionSettingsEditForm(RegistryEditForm):
     """Discussion settings form."""
 
     schema = IDiscussionSettings
@@ -92,7 +99,7 @@ class DiscussionSettingsEditForm(controlpanel.RegistryEditForm):
         )
 
 
-class DiscussionSettingsControlPanel(controlpanel.ControlPanelFormWrapper):
+class DiscussionSettingsControlPanel(ControlPanelFormWrapper):
     """Discussion settings control panel."""
 
     form = DiscussionSettingsEditForm
