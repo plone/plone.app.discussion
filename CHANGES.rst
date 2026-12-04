@@ -8,6 +8,20 @@ Changelog
 
 .. towncrier release notes start
 
+6.0.2 (2026-12-04)
+------------------
+
+Internal:
+
+
+- Move package metadata from ``setup.py`` to ``pyproject.toml``.
+  [plone devs]
+- Remove some deprecation warnings.
+  @ale-rt
+- Update configuration files.
+  [plone devs]
+
+
 6.0.1 (2026-07-27)
 ------------------
 
