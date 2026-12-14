@@ -8,6 +8,16 @@ Changelog
 
 .. towncrier release notes start
 
+6.0.3 (2026-12-14)
+------------------
+
+Internal:
+
+
+- Update configuration files.
+  [plone devs]
+
+
 6.0.2 (2026-12-04)
 ------------------
 
