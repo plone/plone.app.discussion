@@ -293,10 +293,12 @@ class IDiscussionSettings(Interface):
             "help_text_transform",
             default="Use this setting to choose if the comment text "
             "should be transformed in any way. You can choose "
-            'between "Plain text" and "Intelligent text". '
-            '"Intelligent text" converts plain text into HTML '
-            "where line breaks and indentation is preserved, "
-            "and web and email addresses are made into "
+            'between "Plain text", "HTML", "Markdown" and '
+            '"Intelligent text". "HTML" renders the comment as '
+            'entered HTML markup. "Markdown" converts Markdown '
+            'syntax into HTML. "Intelligent text" converts plain '
+            "text into HTML where line breaks and indentation are "
+            "preserved, and web and email addresses are made into "
             "clickable links.",
         ),
         required=True,
